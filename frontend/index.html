@@ -1,0 +1,411 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NexCampus | SSPU</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="main-header">
+    <div class="header-nexcampus">
+        <div class="header-nexcampus-logo">N</div>
+        <div>
+            <h1>NexCampus</h1>
+            <p>COLLEGE CONNECT PLATFORM</p>
+        </div>
+    </div>
+
+    <div class="header-university">
+        <strong>Symbiosis Skills and Professional University</strong>
+    </div>
+</header>
+
+<main>
+    <section id="authSection" class="auth-section">
+
+        <div class="welcome-banner">
+            <div class="welcome-content">
+                <span class="welcome-tag">SSPU CAMPUS CONNECT</span>
+                <h2>Welcome to <span>NexCampus</span></h2>
+                <p class="welcome-description">
+                    One platform. Your entire campus.
+                    Stay connected with announcements, canteen services
+                    and student support.
+                </p>
+
+                <div class="welcome-features">
+                    <span>✦ Campus Updates</span>
+                    <span>✦ Canteen Services</span>
+                    <span>✦ Student Support</span>
+                </div>
+            </div>
+
+            <div class="welcome-art">
+                <div class="welcome-art-circle"><img src="LOGO.PNG.png" alt="SSPU Emblem"></div>
+                <div class="welcome-art-caption">Your Campus, Connected</div>
+            </div>
+        </div>
+
+        <div class="login-heading">
+            <h2>Choose Your Portal</h2>
+            <p>Select your role to continue to NexCampus.</p>
+        </div>
+
+        <div class="portal-buttons">
+            <button onclick="showPortal('student')">Student</button>
+            <button onclick="showPortal('admin')">Admin</button>
+            <button onclick="showPortal('canteen')">Canteen Staff</button>
+        </div>
+
+        <div id="studentPortal" class="portal">
+            <h3>Student Login</h3>
+            <form id="studentLoginForm">
+                <input type="email" id="studentEmail" placeholder="Email" required>
+                <input type="password" id="studentPassword" placeholder="Password" required>
+                <button type="submit">Login as Student</button>
+            </form>
+
+            <hr>
+
+            <h3>New Student? Register</h3>
+            <form id="registerForm">
+                <input type="text" id="regName" placeholder="Full Name" required>
+                <input type="email" id="regEmail" placeholder="Email" required>
+                <input type="password" id="regPassword" placeholder="Password" required>
+                <input type="text" id="regDepartment" placeholder="Department" required>
+                <button type="submit">Register</button>
+            </form>
+        </div>
+
+        <div id="adminPortal" class="portal hidden">
+            <h3>Admin Login</h3>
+            <form id="adminLoginForm">
+                <input type="email" id="adminEmail" placeholder="Admin Email" required>
+                <input type="password" id="adminPassword" placeholder="Password" required>
+                <button type="submit">Login as Admin</button>
+            </form>
+        </div>
+
+        <div id="canteenPortal" class="portal hidden">
+            <h3>Canteen Staff Login</h3>
+            <form id="canteenLoginForm">
+                <input type="email" id="canteenEmail" placeholder="Staff Email" required>
+                <input type="password" id="canteenPassword" placeholder="Password" required>
+                <button type="submit">Login as Canteen Staff</button>
+            </form>
+        </div>
+
+        <p id="authMessage"></p>
+    </section>
+
+    <section id="dashboard" class="hidden">
+    <div class="dashboard-layout">
+
+        <aside class="dashboard-sidebar">
+            <div class="sidebar-brand">
+                <div class="sidebar-logo">N</div>
+                <div>
+                    <strong>NexCampus</strong>
+                    <small>SSPU Connect</small>
+                </div>
+            </div>
+
+            <p class="sidebar-label">MAIN MENU</p>
+
+            <nav id="dashboardNavigation">
+                <a href="#dashboardTitle" class="nav-link active">⌂ Dashboard</a>
+                <a href="#announcements" class="nav-link student-nav">▤ Announcements</a>
+                <a href="#studentMenu" class="nav-link student-nav">☕ Canteen Menu</a>
+                <a href="#complaintForm" class="nav-link student-nav">✎ Submit Complaint</a>
+                <a href="#myComplaints" class="nav-link student-nav">▣ My Complaints</a>
+                <a href="#overallFeedbackForm" class="nav-link student-nav">☆ Give Feedback</a>
+
+                <a href="#announcementForm" class="nav-link admin-nav">▤ Publish Announcement</a>
+                <a href="#adminComplaints" class="nav-link admin-nav">▣ Manage Complaints</a>
+                <a href="#staffForm" class="nav-link admin-nav">♙ Create Staff</a>
+
+                <a href="#menuForm" class="nav-link canteen-nav">☕ Manage Menu</a>
+                <a href="#feedbackAnalytics" class="nav-link canteen-nav">▥ Feedback Analytics</a>
+                <a href="#allStaffComplaints" class="nav-link canteen-nav">▣ All Complaints</a>
+                <a href="#assignedComplaints" class="nav-link canteen-nav">✓ Assigned Complaints</a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <button id="logoutButton" type="button" class="sidebar-logout">
+                    ↪ Logout
+                </button>
+                <small>Made for SSPU students</small>
+            </div>
+        </aside>
+
+        <div class="dashboard-main">
+            <div class="dashboard-topbar">
+                <div>
+                    <p class="dashboard-eyebrow">YOUR CAMPUS, CONNECTED</p>
+                    <h2 id="dashboardTitle">Dashboard</h2>
+                    <p id="welcomeMessage"></p>
+                </div>
+                <div class="profile-avatar">N</div>
+            </div>
+
+        <div id="studentDashboard" class="hidden">
+
+            <div class="student-summary">
+                <a href="#announcements" class="summary-card">
+                    <div class="summary-icon">📢</div>
+                    <div>
+                        <h3>Campus Updates</h3>
+                        <p>Stay updated with announcements</p>
+                    </div>
+                </a>
+
+                <a href="#studentMenu" class="summary-card">
+                    <div class="summary-icon">☕</div>
+                    <div>
+                        <h3>Canteen Menu</h3>
+                        <p>Explore today's food options</p>
+                    </div>
+                </a>
+
+                <a href="#myComplaints" class="summary-card">
+                    <div class="summary-icon">📋</div>
+                    <div>
+                        <h3>My Complaints</h3>
+                        <p>Track your submitted issues</p>
+                    </div>
+                </a>
+            </div>
+            <h3>Announcements</h3>
+            <div id="announcements"></div>
+
+            <h3>Today's Canteen Menu</h3>
+            <div class="menu-tools">
+    <input
+        type="text"
+        id="menuSearch"
+        placeholder="Search food items..."
+        oninput="loadStudentMenu()"
+    >
+
+    <select id="menuCategoryFilter" onchange="loadStudentMenu()">
+        <option value="">All Categories</option>
+        <option value="Snacks">Snacks</option>
+        <option value="Meals">Meals</option>
+        <option value="Beverages">Beverages</option>
+        <option value="Desserts">Desserts</option>
+    </select>
+</div>
+
+<div id="studentMenu"></div>
+
+            <h3>Submit Canteen Complaint</h3>
+            <form id="complaintForm">
+                <input type="text" id="complaintTitle" placeholder="Complaint title" required>
+                <textarea id="complaintDescription" placeholder="Describe your issue" required></textarea>
+                <button type="submit">Submit Complaint</button>
+            </form>
+
+            
+<h3>Rate Your Canteen Experience</h3>
+
+<form id="overallFeedbackForm">
+
+    <label>Food Quality (1–5)</label>
+    <select id="foodQuality" required>
+        <option value="">Select rating</option>
+        <option value="1">1 - Poor</option>
+        <option value="2">2 - Fair</option>
+        <option value="3">3 - Average</option>
+        <option value="4">4 - Good</option>
+        <option value="5">5 - Excellent</option>
+    </select>
+
+    <label>Canteen Hygiene (1–5)</label>
+    <select id="hygieneRating" required>
+        <option value="">Select rating</option>
+        <option value="1">1 - Poor</option>
+        <option value="2">2 - Fair</option>
+        <option value="3">3 - Average</option>
+        <option value="4">4 - Good</option>
+        <option value="5">5 - Excellent</option>
+    </select>
+
+    <label>Staff Service (1–5)</label>
+    <select id="staffService" required>
+        <option value="">Select rating</option>
+        <option value="1">1 - Poor</option>
+        <option value="2">2 - Fair</option>
+        <option value="3">3 - Average</option>
+        <option value="4">4 - Good</option>
+        <option value="5">5 - Excellent</option>
+    </select>
+
+    <label>Overall Experience (1–5)</label>
+    <select id="overallRating" required>
+        <option value="">Select rating</option>
+        <option value="1">1 - Poor</option>
+        <option value="2">2 - Fair</option>
+        <option value="3">3 - Average</option>
+        <option value="4">4 - Good</option>
+        <option value="5">5 - Excellent</option>
+    </select>
+
+    <label>Comments</label>
+    <textarea id="overallComments"
+        placeholder="Share your canteen experience..."></textarea>
+
+    <button type="submit">Submit Feedback</button>
+
+    <p id="overallFeedbackMessage"></p>
+</form>
+
+<h3>My Complaints</h3>
+
+            <div id="myComplaints"></div>
+        </div>
+
+        <div id="adminDashboard" class="hidden">
+
+            <div class="admin-summary student-summary">
+                <a href="#announcementForm" class="summary-card">
+                    <div class="summary-icon">📢</div>
+                    <div>
+                        <h3>Announcements</h3>
+                        <p>Publish campus updates</p>
+                    </div>
+                </a>
+
+                <a href="#adminComplaints" class="summary-card">
+                    <div class="summary-icon">📋</div>
+                    <div>
+                        <h3>Complaints</h3>
+                        <p>Review student issues</p>
+                    </div>
+                </a>
+
+                <a href="#staffForm" class="summary-card">
+                    <div class="summary-icon">👥</div>
+                    <div>
+                        <h3>Staff Accounts</h3>
+                        <p>Manage canteen staff</p>
+                    </div>
+                </a>
+            </div>
+
+            <h3>Publish Announcement</h3>
+            <form id="announcementForm">
+                <input type="text" id="announcementTitle" placeholder="Announcement title" required>
+                <textarea id="announcementContent" placeholder="Announcement details" required></textarea>
+                <button type="submit">Publish</button>
+            </form>
+
+            <h3>Manage Canteen Complaints</h3>
+            <div id="adminComplaints"></div>
+
+            <h3>Create Canteen Staff Account</h3>
+            <form id="staffForm">
+                <input type="text" id="newStaffName" placeholder="Staff name" required>
+                <input type="email" id="newStaffEmail" placeholder="Staff email" required>
+                <input type="password" id="newStaffPassword" placeholder="Staff password" required>
+                <button type="submit">Create Staff Account</button>
+            </form>
+
+            <h3>Canteen Staff</h3>
+            <div id="staffList"></div>
+        </div>
+
+        <div id="canteenDashboard" class="hidden">
+
+            <div class="canteen-summary student-summary">
+                <a href="#menuForm" class="summary-card">
+                    <div class="summary-icon">🍽️</div>
+                    <div>
+                        <h3>Manage Menu</h3>
+                        <p>Add and update food items</p>
+                    </div>
+                </a>
+
+                <a href="#feedbackAnalytics" class="summary-card">
+                    <div class="summary-icon">📊</div>
+                    <div>
+                        <h3>Feedback Analytics</h3>
+                        <p>Review student ratings</p>
+                    </div>
+                </a>
+
+                <a href="#allStaffComplaints" class="summary-card">
+                    <div class="summary-icon">📋</div>
+                    <div>
+                        <h3>Complaints</h3>
+                        <p>Manage student issues</p>
+                    </div>
+                </a>
+            </div>
+
+            <h3>Manage Canteen Menu</h3>
+
+            <form id="menuForm">
+                <input type="hidden" id="menuItemId">
+                <input type="text" id="menuItemName" placeholder="Food item name" required>
+                <input type="text" id="menuCategory" placeholder="Category (Snacks, Meals, Drinks)">
+                <textarea id="menuDescription" placeholder="Description"></textarea>
+                <input type="number" id="menuPrice" placeholder="Price in ₹" min="0" step="0.01" required>
+
+                <select id="menuAvailability">
+                    <option value="Available">Available</option>
+                    <option value="Unavailable">Unavailable</option>
+                </select>
+
+                <button type="submit" id="menuSubmitButton">Add Menu Item</button>
+                <button type="button" id="menuCancelButton">Cancel Edit</button>
+            </form>
+
+            <h3>Current Menu Items</h3>
+            <div id="staffMenu"></div>
+
+            <h3>Canteen Feedback Analytics</h3>
+            <div id="feedbackAnalytics">
+                <p>Analytics will appear when feedback is loaded.</p>
+            </div>
+
+            <h3>Student Canteen Feedback</h3>
+            <div id="overallFeedbackList">
+                <p>No feedback loaded yet.</p>
+            </div>
+
+            <h3>All Canteen Complaints</h3>
+            <div id="allStaffComplaints"></div>
+
+            <h3>My Assigned Complaints</h3>
+            <div id="assignedComplaints"></div>
+        </div>
+
+        </div>
+    </div>
+    </section>
+</main>
+
+<footer class="nexcampus-footer">
+    <div class="footer-brand">
+        <div class="footer-logo">N</div>
+        <div>
+            <strong>NexCampus</strong>
+            <p>Your College Connect Platform</p>
+        </div>
+    </div>
+
+    <p class="footer-university">
+        Symbiosis Skills and Professional University, Pune
+    </p>
+
+    <p class="footer-copyright">
+        © 2026 NexCampus. Built to connect our campus community.
+    </p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
